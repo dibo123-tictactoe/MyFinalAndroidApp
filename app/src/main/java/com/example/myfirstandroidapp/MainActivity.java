@@ -1,15 +1,17 @@
 package com.example.myfirstandroidapp;
 
-import android.app.Activity;
+import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
-import android.content.Context;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-public class MainActivity extends Activity {
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
 
     private EditText etUsername, etPassword;
     private Button btnLogin;
@@ -26,45 +28,46 @@ public class MainActivity extends Activity {
         btnLogin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
-                String username = etUsername.getText()
-                        .toString().trim();
-
-                String password = etPassword.getText()
-                        .toString().trim();
+                String username = etUsername.getText().toString().trim();
+                String password = etPassword.getText().toString().trim();
 
                 if (username.isEmpty()) {
-                    etUsername.setError(
-                            "Please enter your username");
+                    etUsername.setError("Enter username");
                     etUsername.requestFocus();
                     return;
                 }
 
                 if (password.isEmpty()) {
-                    etPassword.setError(
-                            "Please enter your password");
+                    etPassword.setError("Enter password");
                     etPassword.requestFocus();
                     return;
                 }
 
-                View focusedView = getCurrentFocus();
-
-                if (focusedView != null) {
-                    InputMethodManager imm =
-                            (InputMethodManager) getSystemService(
-                                    Context.INPUT_METHOD_SERVICE);
-
-                    if (imm != null) {
-                        imm.hideSoftInputFromWindow(
-                                focusedView.getWindowToken(), 0);
+                if (password.equals("12345")) {
+                    View focusedView = getCurrentFocus();
+                    if (focusedView != null) {
+                        InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+                        if (imm != null) {
+                            imm.hideSoftInputFromWindow(focusedView.getWindowToken(), 0);
+                        }
                     }
-                }
 
-                Toast.makeText(
-                        MainActivity.this,
-                        "Login successful! Welcome, " + username,
-                        Toast.LENGTH_SHORT
-                ).show();
+                    Toast.makeText(
+                            MainActivity.this,
+                            "Login successful! Welcome, " + username,
+                            Toast.LENGTH_SHORT
+                    ).show();
+
+                    Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
+                    intent.putExtra("username", username);
+                    startActivity(intent);
+                } else {
+                    Toast.makeText(
+                            MainActivity.this,
+                            "Invalid password!",
+                            Toast.LENGTH_SHORT
+                    ).show();
+                }
             }
         });
     }

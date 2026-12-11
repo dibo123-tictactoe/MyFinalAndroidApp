@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F4F6FA"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="190dp"
+            android:orientation="vertical"
+            android:gravity="center_vertical"
+            android:padding="24dp"
+            android:background="@drawable/dashboard_header">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="NU • FOOD SERVICES"
+                android:textColor="#EFC64D"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.12"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="NU ORDERING SYSTEM"
+                android:textColor="#FFFFFF"
+                android:textSize="23sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:id="@+id/txtWelcome"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Welcome, student!"
+                android:textColor="#FFFFFF"
+                android:textSize="17sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="What would you like to order today?"
+                android:textColor="#D9E2F5"
+                android:textSize="12sp"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:background="@drawable/menu_card">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="OUR MENU"
+                android:textColor="#173568"
+                android:textSize="20sp"
+                android:textStyle="bold"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="Select your favorite food and enjoy!"
+                android:textColor="#888888"
+                android:textSize="13sp"/>
+
+            <View
+                android:layout_width="55dp"
+                android:layout_height="4dp"
+                android:layout_marginTop="14dp"
+                android:background="#E8B936"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="AVAILABLE ITEMS"
+                android:textColor="#173568"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"/>
+
+            <!-- MULTIPLE FOOD SELECTION -->
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="vertical">
+
+                <CheckBox
+                    android:id="@+id/cbChicken"
+                    android:layout_width="match_parent"
+                    android:layout_height="65dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/food_option"
+                    android:buttonTint="#173568"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="Chicken     •     ₱85"
+                    android:textColor="#173568"
+                    android:textSize="15sp"
+                    android:textStyle="bold"/>
+
+                <CheckBox
+                    android:id="@+id/cbCoke"
+                    android:layout_width="match_parent"
+                    android:layout_height="65dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/food_option"
+                    android:buttonTint="#173568"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="Coke     •     ₱25"
+                    android:textColor="#173568"
+                    android:textSize="15sp"
+                    android:textStyle="bold"/>
+
+                <CheckBox
+                    android:id="@+id/cbFries"
+                    android:layout_width="match_parent"
+                    android:layout_height="65dp"
+                    android:background="@drawable/food_option"
+                    android:buttonTint="#173568"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:text="Fries     •     ₱45"
+                    android:textColor="#173568"
+                    android:textSize="15sp"
+                    android:textStyle="bold"/>
+
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnViewOrder"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:layout_marginTop="25dp"
+                android:background="@drawable/rounded_button"
+                android:backgroundTint="@null"
+                android:stateListAnimator="@null"
+                android:text="VIEW MY ORDER  →"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"/>
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:gravity="center"
+            android:text="NU ORDERING SYSTEM  •  FOOD MADE EASY"
+            android:textColor="#9299A8"
+            android:textSize="10sp"
+            android:letterSpacing="0.06"/>
+
+    </LinearLayout>
+
+</ScrollView>
